@@ -17,17 +17,20 @@ impl Agent {
     }
 
     async fn send(&self) -> anyhow::Result<ChatResponse> {
-        let res = self
+        let response = self
             .client
             .post(Self::AGENT_URL)
             .json(&self.request)
             .send()
-            .await?
-            .error_for_status()?
-            .json::<ChatResponse>()
             .await?;
 
-        Ok(res)
+        let status = response.status();
+        if !status.is_success() {
+            let body = response.text().await?;
+            anyhow::bail!("{status}: {body}");
+        }
+
+        Ok(response.json::<ChatResponse>().await?)
     }
 
     pub async fn ask(&mut self, input: &str) -> anyhow::Result<ChatResponse> {

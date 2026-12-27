@@ -5,6 +5,7 @@ use strum::{EnumIter, IntoEnumIterator};
 pub enum ToolEnum {
     ReadFile,
     ListFiles,
+    WriteFiles,
 }
 
 impl ToolEnum {
@@ -12,6 +13,7 @@ impl ToolEnum {
         match self {
             ToolEnum::ReadFile => Tool::read_file(),
             ToolEnum::ListFiles => Tool::list_files(),
+            ToolEnum::WriteFiles => Tool::write_files(),
         }
     }
 
@@ -23,6 +25,7 @@ impl ToolEnum {
         match self {
             ToolEnum::ReadFile => "read_file",
             ToolEnum::ListFiles => "list_files",
+            ToolEnum::WriteFiles => "write_files",
         }
     }
 
@@ -30,6 +33,7 @@ impl ToolEnum {
         match name {
             "read_file" => Some(ToolEnum::ReadFile),
             "list_files" => Some(ToolEnum::ListFiles),
+            "write_files" => Some(ToolEnum::WriteFiles),
             _ => None,
         }
     }

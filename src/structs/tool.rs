@@ -45,4 +45,21 @@ impl Tool {
             },
         }
     }
+    
+    pub(crate) fn write_files() -> Tool {
+        Tool {
+            kind: "function".to_string(),
+            function: ToolFunction {
+                name: ToolEnum::WriteFiles.as_str().to_string(),
+                description: "Create a text file or overwrite an existing one with the given content.".to_string(),
+                parameters: serde_json::json!({ 
+                    "type": "object",
+                    "properties": {
+                        "path": { "type": "string", "description": "File path" },
+                        "content": { "type": "string", "description": "Text to write into the file" }
+                    },
+                    "required": ["path", "content"] }),
+            },
+        }
+    }
 }
