@@ -1,0 +1,14 @@
+# Cargo'nun derleme çıktıları
+/target/
+
+# rustfmt yedekleri ve derleyici çökme kayıtları
+**/*.rs.bk
+rustc-ice-*.txt
+
+# Gizli bilgiler (API anahtarı vb.)
+.env
+.env.*
+!.env.example
+
+# macOS
+.DS_Store
