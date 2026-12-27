@@ -7,6 +7,7 @@ pub struct Agent {
 
 impl Agent {
     const AGENT_URL: &str = "http://localhost:11434/api/chat";
+    const MAX_TURNS: u8 = 10;
 
     pub fn new() -> Self {
         Agent {
@@ -32,7 +33,7 @@ impl Agent {
     pub async fn ask(&mut self, input: &str) -> anyhow::Result<ChatResponse> {
         self.request.messages.push(Message::user(input.trim()));
 
-        loop {
+        for _ in 0..Self::MAX_TURNS {
             let res = self.send().await?;
 
             let calls = res.message.tool_calls.clone().unwrap_or_default();
@@ -54,5 +55,7 @@ impl Agent {
                     .push(Message::tool(&call.function.name, &call_result));
             }
         }
+
+        anyhow::bail!("Stopped after {} turns", Self::MAX_TURNS);
     }
 }

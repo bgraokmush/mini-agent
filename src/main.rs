@@ -11,8 +11,10 @@ async fn main() -> anyhow::Result<()> {
     let mut agent = Agent::new();
 
     while let Some(input) = read_input()? {
-        let answer = agent.ask(&input).await?;
-        println!("{}: {}", answer.model, answer.message.content)
+        match agent.ask(&input).await {
+            Ok(answer) => println!("{}: {}", answer.model, answer.message.content),
+            Err(e) => eprintln!("Error: {}", e),
+        }
     }
 
     Ok(())
