@@ -1,7 +1,10 @@
+mod chat_request;
 mod chat_response;
 mod message;
-mod user_message;
+mod tool;
+mod tool_call;
 
+pub use chat_request::ChatRequest;
 pub use chat_response::ChatResponse;
 pub use message::Message;
-pub use user_message::ChatRequest;
+pub use tool::Tool;
