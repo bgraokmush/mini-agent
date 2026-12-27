@@ -1,6 +1,6 @@
-use serde::{Deserialize, Serialize};
-
 use crate::enums::ToolEnum;
+use serde::{Deserialize, Serialize};
+use std::path::PathBuf;
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ToolCall {
@@ -25,9 +25,30 @@ impl ToolCall {
         return self.function.arguments["path"].as_str().unwrap_or("");
     }
 
-    fn read_file(&self) -> String {
+    fn safe_path(&self) -> Result<PathBuf, String> {
         let path = self.get_path();
-        let path = if path.is_empty() { "." } else { path };
+
+        let root = std::env::current_dir()
+            .and_then(|dir| dir.canonicalize())
+            .map_err(|e| format!("Error? {}", e))?;
+
+        let full = root
+            .join(path)
+            .canonicalize()
+            .map_err(|e| format!("Error? {}", e))?;
+
+        if !full.starts_with(&root) {
+            return Err(format!("Error: {path} is outside the project folder"));
+        }
+
+        Ok(full)
+    }
+
+    fn read_file(&self) -> String {
+        let path = match self.safe_path() {
+            Ok(path) => path,
+            Err(e) => return e,
+        };
 
         match std::fs::read_to_string(path) {
             Ok(content) => content,
@@ -36,9 +57,10 @@ impl ToolCall {
     }
 
     fn list_files(&self) -> String {
-        let path = self.get_path();
-
-        let path = if path.is_empty() { "." } else { path };
+        let path = match self.safe_path() {
+            Ok(path) => path,
+            Err(e) => return e,
+        };
 
         let entries = match std::fs::read_dir(path) {
             Ok(entries) => entries,

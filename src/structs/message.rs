@@ -24,7 +24,7 @@ impl Message {
 
     pub fn system(message: &str) -> Self {
         Message {
-            role: RoleEnum::Assistant,
+            role: RoleEnum::System,
             content: message.to_string(),
             tool_calls: None,
             tool_name: None,
