@@ -16,9 +16,9 @@ async fn main() -> anyhow::Result<()> {
         print!("User: ");
         io::stdout().flush()?;
 
-        let okunan = io::stdin().read_line(&mut user_message)?;
+        let read_from_user = io::stdin().read_line(&mut user_message)?;
 
-        if user_message.trim().eq("exit") || okunan == 0 {
+        if user_message.trim().eq("exit") || read_from_user == 0 {
             break;
         };
 
@@ -38,7 +38,6 @@ async fn main() -> anyhow::Result<()> {
 
             if calls.is_empty() {
                 println!("{} - Response: {}", res.model, res.message.content);
-                break;
             }
 
             req.messages.push(res.message);
@@ -49,6 +48,10 @@ async fn main() -> anyhow::Result<()> {
 
             for call in calls {
                 let call_result = call.run();
+
+                //todo: remove me
+                println!("[tool] {} {}", call.function.name, call.function.arguments);
+
                 req.messages
                     .push(Message::tool(&call.function.name, &call_result));
             }

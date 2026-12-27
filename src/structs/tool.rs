@@ -30,4 +30,19 @@ impl Tool {
             },
         }
     }
+
+
+    pub fn list_files() -> Self {
+        Tool {
+            kind: "function".to_string(),
+            function: ToolFunction {
+                name: ToolEnum::ListFiles.as_str().to_string(),
+                description: "List files and folders in a directory. Use \".\" for the current directory".to_string(),
+                parameters: serde_json::json!({ 
+                    "type": "object",
+                    "properties": { "path": { "type": "string", "description": "File path" } },
+                    "required": ["path"] }),
+            },
+        }
+    }
 }

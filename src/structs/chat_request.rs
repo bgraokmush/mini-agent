@@ -1,6 +1,9 @@
 use serde::Serialize;
 
-use crate::structs::{Message, Tool};
+use crate::{
+    enums::ToolEnum,
+    structs::{Message, Tool},
+};
 
 #[derive(Serialize)]
 pub struct ChatRequest {
@@ -23,7 +26,7 @@ impl ChatRequest {
                  When the user mentions a file, call read_file first. \
                  Never ask the user to upload or paste a file.",
             )],
-            tools: vec![Tool::read_file()],
+            tools: ToolEnum::all_definitions(),
         }
     }
 }
