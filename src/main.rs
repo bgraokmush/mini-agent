@@ -48,8 +48,6 @@ async fn main() -> anyhow::Result<()> {
             }
 
             for call in calls {
-                println!("[tool] {} {}", call.function.name, call.function.arguments);
-
                 let call_result = call.run();
                 req.messages
                     .push(Message::tool(&call.function.name, &call_result));

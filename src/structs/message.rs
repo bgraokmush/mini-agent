@@ -1,10 +1,10 @@
 use serde::{Deserialize, Serialize};
 
-use crate::structs::tool_call::ToolCall;
+use crate::{enums::RoleEnum, structs::tool_call::ToolCall};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct Message {
-    pub role: String,
+    pub role: RoleEnum,
     pub content: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub tool_calls: Option<Vec<ToolCall>>,
@@ -15,7 +15,7 @@ pub struct Message {
 impl Message {
     pub fn user(message: &str) -> Self {
         Message {
-            role: "user".to_string(),
+            role: RoleEnum::User,
             content: message.to_string(),
             tool_calls: None,
             tool_name: None,
@@ -24,7 +24,7 @@ impl Message {
 
     pub fn system(message: &str) -> Self {
         Message {
-            role: "system".to_string(),
+            role: RoleEnum::Assistant,
             content: message.to_string(),
             tool_calls: None,
             tool_name: None,
@@ -33,7 +33,7 @@ impl Message {
 
     pub fn tool(name: &str, content: &str) -> Self {
         Message {
-            role: "tool".to_string(),
+            role: RoleEnum::Tool,
             content: content.to_string(),
             tool_calls: None,
             tool_name: Some(name.to_string()),
