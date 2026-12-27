@@ -1,3 +1,4 @@
+mod enums;
 mod structs;
 use std::io::{self, Write};
 use structs::{ChatRequest, ChatResponse, Message};
